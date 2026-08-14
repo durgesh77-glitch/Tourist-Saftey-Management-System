@@ -10,6 +10,10 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: access
+    description: Demo access operations
+  - name: overview
+    description: Foundation overview operations
 paths:
   /healthz:
     get:
@@ -24,6 +28,59 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /demo-users:
+    get:
+      operationId: listDemoUsers
+      tags: [access]
+      summary: List demo user accounts
+      description: Returns the Phase 1 demo accounts available for role-based access.
+      responses:
+        "200":
+          description: Demo accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DemoUser"
+  /demo-login:
+    post:
+      operationId: demoLogin
+      tags: [access]
+      summary: Sign in with a demo account
+      description: Starts a Phase 1 demo session without a real password.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemoLoginInput"
+      responses:
+        "200":
+          description: Demo session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoSession"
+        "400":
+          description: Invalid demo account
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /overview:
+    get:
+      operationId: getPlatformOverview
+      tags: [overview]
+      summary: Get the Phase 1 platform overview
+      description: Returns safe foundation metrics for the landing page and dashboards.
+      responses:
+        "200":
+          description: Platform overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformOverview"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +90,57 @@ components:
           type: string
       required:
         - status
+    DemoRole:
+      type: string
+      enum: [TOURIST, RESPONDER, ADMIN]
+    DemoUser:
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          $ref: "#/components/schemas/DemoRole"
+        description:
+          type: string
+      required: [id, name, email, role, description]
+    DemoLoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+          minLength: 3
+      required: [email]
+    DemoSession:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/DemoUser"
+        dashboardPath:
+          type: string
+      required: [user, dashboardPath]
+    PlatformOverview:
+      type: object
+      properties:
+        status:
+          type: string
+        activeRoles:
+          type: number
+        foundationModules:
+          type: number
+        responseReadiness:
+          type: string
+        lastUpdated:
+          type: string
+          format: date-time
+      required: [status, activeRoles, foundationModules, responseReadiness, lastUpdated]
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
 

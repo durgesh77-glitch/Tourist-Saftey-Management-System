@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "PRAHAAR"
+description = "A professional tourist safety command portal foundation with role-based demo access for tourists, responders, and administrators."
+version = "1.0.0"
+id = "artifacts/prahaar"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20339
+
+[services.development]
+run = "pnpm --filter @workspace/prahaar run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/prahaar", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/prahaar/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20339"
+BASE_PATH = "/"

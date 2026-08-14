@@ -1,0 +1,321 @@
+Build the foundation of a web application called:
+
+PRAHAAR
+
+Full title:
+"PRAHAAR — Predictive Tourist Risk Assessment & Intelligent Emergency Response Platform"
+
+Tagline:
+"Predict Risk. Prevent Incidents. Respond Faster."
+
+IMPORTANT DEVELOPMENT RULES:
+
+This is Phase 1 only.
+
+Do NOT attempt to build the entire application in this prompt.
+
+Do NOT generate unnecessary advanced features yet.
+
+The application must be runnable after this phase.
+
+Build a clean, scalable foundation that we can extend in later phases.
+
+==================================================
+PROJECT GOAL
+==================================================
+
+PRAHAAR is a tourist safety web portal that moves tourist safety from a reactive emergency-only model toward proactive risk assessment.
+
+The eventual core workflow will be:
+
+Tourist plans route
+→ system calculates safety score
+→ risk conditions change
+→ proactive warning
+→ safer route recommendation
+→ admin sees escalation
+→ incident created
+→ best responder assigned
+→ incident resolved
+
+For Phase 1, only establish the application foundation.
+
+==================================================
+TECH STACK
+==================================================
+
+Use:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+Backend:
+- Python
+- FastAPI
+
+Database:
+- PostgreSQL
+
+API communication:
+- REST API
+
+Architecture:
+
+Frontend
+    ↓
+FastAPI REST API
+    ↓
+Service layer
+    ↓
+PostgreSQL
+
+Keep frontend and backend clearly separated.
+
+Do not put business logic directly inside React components.
+
+==================================================
+PROJECT STRUCTURE
+==================================================
+
+Create a clean structure similar to:
+
+/frontend
+    /src
+        /components
+        /pages
+        /layouts
+        /services
+        /types
+        /hooks
+        /utils
+
+/backend
+    /app
+        /api
+        /models
+        /schemas
+        /services
+        /core
+        /database
+
+Do not create unnecessary files.
+
+==================================================
+INITIAL PAGES
+==================================================
+
+Create only these initial pages:
+
+1. Landing Page
+2. Login Page
+3. Tourist Dashboard placeholder
+4. Admin Dashboard placeholder
+5. Responder Dashboard placeholder
+
+These pages only need basic structure at this stage.
+
+Do not implement the full functionality yet.
+
+==================================================
+ROLE MODEL
+==================================================
+
+Create three roles:
+
+TOURIST
+RESPONDER
+ADMIN
+
+The role should determine which dashboard the user can access.
+
+For Phase 1, authentication can use demo users.
+
+Create these demo accounts:
+
+Tourist:
+tourist@prahaar.demo
+
+Responder:
+responder@prahaar.demo
+
+Admin:
+admin@prahaar.demo
+
+Do NOT use real passwords or real personal information.
+
+==================================================
+DATABASE FOUNDATION
+==================================================
+
+Connect the application to PostgreSQL.
+
+Create the initial database models/tables:
+
+1. users
+2. tourist_profiles
+3. responders
+
+Users:
+
+- id
+- name
+- email
+- role
+- created_at
+
+Tourist profile:
+
+- id
+- user_id
+- emergency_contact
+- preferred_language
+
+Responder:
+
+- id
+- user_id
+- availability_status
+- responder_type
+
+Use appropriate primary keys and foreign keys.
+
+Do not create all future tables yet.
+
+==================================================
+BACKEND FOUNDATION
+==================================================
+
+Create a FastAPI application.
+
+Add:
+
+GET /api/health
+
+Expected response:
+
+{
+  "status": "ok"
+}
+
+Create basic API structure for future modules.
+
+Keep routes modular.
+
+==================================================
+FRONTEND FOUNDATION
+==================================================
+
+Create:
+
+- Responsive navigation
+- Application layout
+- Landing page
+- Login page
+- Role-based dashboard routing
+
+The UI should have PRAHAAR branding.
+
+Use the tagline:
+
+"Predict Risk. Prevent Incidents. Respond Faster."
+
+Use a professional safety-command-platform style.
+
+Do not make it look like a generic AI chatbot.
+
+==================================================
+ERROR HANDLING
+==================================================
+
+Implement basic:
+
+- API error handling
+- Loading states
+- Empty states
+- Form validation
+- Not-found handling
+
+Do not leave obvious broken buttons.
+
+==================================================
+CONFIGURATION
+==================================================
+
+Use environment variables for:
+
+- Database URL
+- Backend API URL
+- Future API keys
+
+Do NOT hard-code secrets.
+
+Create an example environment file if appropriate.
+
+==================================================
+DOCUMENTATION
+==================================================
+
+Create a README containing:
+
+1. Project overview
+2. Architecture
+3. Tech stack
+4. Folder structure
+5. Local development instructions
+6. Environment variables
+7. How to run frontend
+8. How to run backend
+9. Demo login accounts
+10. Current Phase 1 limitations
+
+==================================================
+IMPORTANT CONSTRAINTS
+==================================================
+
+Do NOT implement:
+
+- ML prediction
+- Route calculation
+- Maps
+- Weather API
+- SOS workflow
+- Incident management
+- Responder dispatch
+- Geofencing
+- Analytics
+- WebSockets
+- AI chatbot
+
+Those will be implemented in later phases.
+
+The purpose of this phase is to establish a stable foundation.
+
+==================================================
+QUALITY CHECK
+==================================================
+
+Before considering Phase 1 complete:
+
+1. Start the backend.
+2. Verify GET /api/health works.
+3. Start the frontend.
+4. Verify all pages load.
+5. Verify demo login works.
+6. Verify role-based dashboard routing.
+7. Verify PostgreSQL connection.
+8. Check browser console for errors.
+9. Fix build errors.
+10. Fix runtime errors.
+
+Do not proceed to additional features after Phase 1.
+
+At the end, provide a concise summary of:
+
+- Files created
+- Database tables created
+- APIs created
+- How to run the application
+- Any unresolved issues

@@ -1,0 +1,1 @@
+- [OpenAPI schema compatibility](zod-version-compatibility.md) — keep generated OpenAPI primitives compatible with the workspace's installed Zod runtime.

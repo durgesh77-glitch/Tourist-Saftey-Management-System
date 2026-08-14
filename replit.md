@@ -1,6 +1,6 @@
-# [Project name]
+# PRAHAAR
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+PRAHAAR is a tourist safety portal foundation for proactive risk awareness, role-based coordination, and future emergency response workflows.
 
 ## Run & Operate
 
@@ -22,15 +22,22 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/prahaar` — React/Vite frontend with landing, login, and role dashboards
+- `artifacts/api-server` — shared REST API server and modular route handlers
+- `lib/api-spec/openapi.yaml` — source-of-truth API contract
+- `lib/db/src/schema` — users, tourist profiles, and responders tables
+- `README.md` — product overview and Phase 1 runbook
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Demo sessions are stored in browser session storage; no real passwords or local authentication system are used in Phase 1.
+- API inputs and outputs are validated with generated Zod schemas from the OpenAPI contract.
+- The app uses the workspace's shared Express API service and Drizzle PostgreSQL layer so the managed workflows remain runnable.
+- Future risk, maps, incident, and dispatch capabilities are intentionally represented as honest placeholders.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The Phase 1 product introduces PRAHAAR branding, a responsive landing experience, demo sign-in for Tourist/Responder/Admin roles, role-aware dashboard routing, foundation metrics, and a PostgreSQL-backed user model.
 
 ## User preferences
 
@@ -38,7 +45,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Run API codegen after every OpenAPI change.
+- The API server seeds demo data at startup, so the database schema must be pushed before first run.
+- Artifact workflows provide `PORT` and `BASE_PATH`; do not start the frontend with a root-level dev command.
 
 ## Pointers
 
