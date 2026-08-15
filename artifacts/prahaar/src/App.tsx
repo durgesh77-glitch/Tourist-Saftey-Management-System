@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Landing from "@/pages/landing";
 import Login from "@/pages/login";
 import Dashboard from "@/pages/dashboard";
+import TouristDashboard from "@/pages/tourist-dashboard";
+import TouristPlan from "@/pages/tourist-plan";
 import PrahaarNotFound from "@/pages/prahaar-not-found";
 import {
   Route,
@@ -24,7 +26,8 @@ function Router() {
       <Switch>
         <Route path="/" component={Landing} />
         <Route path="/login" component={Login} />
-        <Route path="/dashboard/tourist" component={Dashboard} />
+        <Route path="/dashboard/tourist/plan" component={TouristPlan} />
+        <Route path="/dashboard/tourist" component={TouristDashboard} />
         <Route path="/dashboard/responder" component={Dashboard} />
         <Route path="/dashboard/admin" component={Dashboard} />
         <Route component={PrahaarNotFound} />

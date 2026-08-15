@@ -68,3 +68,150 @@ export const GetPlatformOverviewResponse = zod.object({
 })
 
 
+/**
+ * Creates a planning session and returns three simulated route assessments.
+ * @summary Plan a tourist trip
+ */
+
+
+
+
+export const PlanTripBody = zod.object({
+  "touristUserId": zod.number(),
+  "startLocation": zod.string().min(1),
+  "destination": zod.string().min(1)
+})
+
+export const PlanTripResponse = zod.object({
+  "tripId": zod.number(),
+  "touristUserId": zod.number(),
+  "startLocation": zod.string(),
+  "destination": zod.string(),
+  "status": zod.enum(['PLANNING', 'SELECTED', 'ACTIVE']),
+  "routes": zod.array(zod.object({
+  "id": zod.number(),
+  "routeCode": zod.string(),
+  "name": zod.string(),
+  "distanceKm": zod.number(),
+  "estimatedMinutes": zod.number(),
+  "safetyScore": zod.number(),
+  "riskLevel": zod.enum(['SAFE', 'LOW', 'MODERATE', 'HIGH', 'CRITICAL']),
+  "routeTag": zod.string(),
+  "emergencyServiceAccessibility": zod.string(),
+  "historicalIncidentCount": zod.number(),
+  "policeAvailability": zod.string(),
+  "hospitalAvailability": zod.string(),
+  "networkAvailability": zod.string(),
+  "roadAccessibility": zod.string(),
+  "riskIncreasingFactors": zod.array(zod.string()),
+  "riskReducingFactors": zod.array(zod.string()),
+  "factorBreakdown": zod.array(zod.object({
+  "key": zod.string(),
+  "label": zod.string(),
+  "score": zod.number(),
+  "maxScore": zod.number(),
+  "weightPercent": zod.number(),
+  "impact": zod.enum(['increasing', 'reducing']),
+  "explanation": zod.string()
+}))
+}))
+})
+
+
+/**
+ * @summary Select a route for a planned trip
+ */
+export const SelectTripRouteBody = zod.object({
+  "touristUserId": zod.number(),
+  "tripId": zod.number(),
+  "routeId": zod.number()
+})
+
+export const SelectTripRouteResponse = zod.object({
+  "id": zod.number(),
+  "touristUserId": zod.number(),
+  "startLocation": zod.string(),
+  "destination": zod.string(),
+  "status": zod.enum(['PLANNING', 'SELECTED', 'ACTIVE']),
+  "selectedRouteId": zod.number().nullable(),
+  "startedAt": zod.string().nullable(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Start the selected tourist trip
+ */
+export const StartTripBody = zod.object({
+  "touristUserId": zod.number(),
+  "tripId": zod.number()
+})
+
+export const StartTripResponse = zod.object({
+  "id": zod.number(),
+  "touristUserId": zod.number(),
+  "startLocation": zod.string(),
+  "destination": zod.string(),
+  "status": zod.enum(['PLANNING', 'SELECTED', 'ACTIVE']),
+  "selectedRouteId": zod.number().nullable(),
+  "startedAt": zod.string().nullable(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Get the current tourist trip
+ */
+export const GetCurrentTripQueryParams = zod.object({
+  "touristUserId": zod.coerce.number()
+})
+
+export const GetCurrentTripResponse = zod.object({
+  "hasTrip": zod.boolean(),
+  "tripId": zod.number().nullable(),
+  "touristUserId": zod.number().nullable(),
+  "startLocation": zod.string().nullable(),
+  "destination": zod.string().nullable(),
+  "status": zod.union([zod.enum(['PLANNING', 'SELECTED', 'ACTIVE']),zod.null()]),
+  "selectedRouteId": zod.number().nullable(),
+  "startedAt": zod.string().nullable(),
+  "createdAt": zod.string().nullable()
+})
+
+
+/**
+ * @summary Get a detailed route safety assessment
+ */
+export const GetRouteSafetyParams = zod.object({
+  "routeId": zod.coerce.number()
+})
+
+export const GetRouteSafetyResponse = zod.object({
+  "id": zod.number(),
+  "routeCode": zod.string(),
+  "name": zod.string(),
+  "distanceKm": zod.number(),
+  "estimatedMinutes": zod.number(),
+  "safetyScore": zod.number(),
+  "riskLevel": zod.enum(['SAFE', 'LOW', 'MODERATE', 'HIGH', 'CRITICAL']),
+  "routeTag": zod.string(),
+  "emergencyServiceAccessibility": zod.string(),
+  "historicalIncidentCount": zod.number(),
+  "policeAvailability": zod.string(),
+  "hospitalAvailability": zod.string(),
+  "networkAvailability": zod.string(),
+  "roadAccessibility": zod.string(),
+  "riskIncreasingFactors": zod.array(zod.string()),
+  "riskReducingFactors": zod.array(zod.string()),
+  "factorBreakdown": zod.array(zod.object({
+  "key": zod.string(),
+  "label": zod.string(),
+  "score": zod.number(),
+  "maxScore": zod.number(),
+  "weightPercent": zod.number(),
+  "impact": zod.enum(['increasing', 'reducing']),
+  "explanation": zod.string()
+}))
+})
+
+

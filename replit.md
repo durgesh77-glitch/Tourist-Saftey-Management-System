@@ -22,10 +22,10 @@ PRAHAAR is a tourist safety portal foundation for proactive risk awareness, role
 
 ## Where things live
 
-- `artifacts/prahaar` — React/Vite frontend with landing, login, and role dashboards
+- `artifacts/prahaar` — React/Vite frontend with landing, login, role dashboards, and tourist trip planning
 - `artifacts/api-server` — shared REST API server and modular route handlers
 - `lib/api-spec/openapi.yaml` — source-of-truth API contract
-- `lib/db/src/schema` — users, tourist profiles, and responders tables
+- `lib/db/src/schema` — users, tourist profiles, responders, routes, route factors, and trips tables
 - `README.md` — product overview and Phase 1 runbook
 
 ## Architecture decisions
@@ -37,7 +37,7 @@ PRAHAAR is a tourist safety portal foundation for proactive risk awareness, role
 
 ## Product
 
-The Phase 1 product introduces PRAHAAR branding, a responsive landing experience, demo sign-in for Tourist/Responder/Admin roles, role-aware dashboard routing, foundation metrics, and a PostgreSQL-backed user model.
+The Phase 2 product adds fictional trip planning, three backend-assessed route options, explainable factor breakdowns, route selection, trip start, and one-active-trip protection for the tourist role.
 
 ## User preferences
 
@@ -46,7 +46,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 ## Gotchas
 
 - Run API codegen after every OpenAPI change.
-- The API server seeds demo data at startup, so the database schema must be pushed before first run.
+- The API server seeds demo users and route factors at startup, so the database schema must be pushed before first run.
+- Phase 2 risk thresholds are backend-owned; the frontend must display the returned score and risk label rather than recompute them.
 - Artifact workflows provide `PORT` and `BASE_PATH`; do not start the frontend with a root-level dev command.
 
 ## Pointers

@@ -7,9 +7,21 @@
  */
 
 export * from './apiError';
+export * from './currentTripResponse';
 export * from './demoLoginInput';
 export * from './demoRole';
 export * from './demoSession';
 export * from './demoUser';
+export * from './factorImpact';
+export * from './getCurrentTripParams';
 export * from './healthStatus';
 export * from './platformOverview';
+export * from './riskLevel';
+export * from './routeFactorBreakdown';
+export * from './routeSafetyAssessment';
+export * from './tripPlanInput';
+export * from './tripPlanResponse';
+export * from './tripResponse';
+export * from './tripRouteSelectionInput';
+export * from './tripStartInput';
+export * from './tripStatus';

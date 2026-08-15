@@ -1,0 +1,354 @@
+Continue developing PRAHAAR from the existing Phase 1 foundation.
+
+IMPORTANT:
+Do not rebuild or replace the existing application.
+Do not remove the current branding, navigation, role structure, or working foundation.
+
+This is PHASE 2.
+
+The goal of this phase is to build the first genuinely functional part of the PRAHAAR demo:
+
+TOURIST TRIP PLANNING + ROUTE SAFETY ASSESSMENT.
+
+==================================================
+CORE DEMO FLOW
+==================================================
+
+The tourist should be able to:
+
+1. Login as a tourist.
+2. Open Tourist Dashboard.
+3. Enter/select a starting location.
+4. Enter/select a destination.
+5. See multiple route options.
+6. Compare routes.
+7. See a 0–100 safety score for every route.
+8. See the risk level for every route.
+9. See the reasons affecting the safety score.
+10. Select one route.
+11. Start the trip.
+
+Use fictional/demo locations and data for now.
+
+Do NOT require a real maps API in this phase.
+
+==================================================
+TOURIST DASHBOARD
+==================================================
+
+Replace the current Tourist Dashboard placeholder with a functional dashboard.
+
+Include:
+
+- Current active trip
+- Starting location
+- Destination
+- Current route
+- Safety score
+- Risk level
+- Active warnings
+- Nearby emergency support summary
+
+If no trip is active, show:
+
+"No active trip"
+
+and a prominent:
+
+"Plan a Safe Trip"
+
+button.
+
+==================================================
+TRIP PLANNER
+==================================================
+
+Create a trip planning interface.
+
+Fields:
+
+Starting location
+Destination
+
+Provide realistic fictional demo locations.
+
+Example:
+
+Start:
+Central Tourist Hub
+
+Destination:
+Heritage View Point
+
+After submitting, generate 3 simulated route options:
+
+Route A — Main Highway
+Route B — Riverside Road
+Route C — Hill View Road
+
+Each route must have different:
+
+- Distance
+- Estimated travel time
+- Safety score
+- Risk level
+- Emergency service accessibility
+- Historical incident count
+
+==================================================
+ROUTE COMPARISON
+==================================================
+
+Display the three routes in comparison cards/table.
+
+For every route show:
+
+Route name
+Distance
+Estimated travel time
+Safety Score
+Risk Level
+Historical incidents
+Nearby police availability
+Nearby hospital availability
+Network availability
+Road accessibility
+
+Example:
+
+Route A
+Safety Score: 82/100
+Risk: LOW
+
+Route B
+Safety Score: 64/100
+Risk: HIGH
+
+Route C
+Safety Score: 91/100
+Risk: SAFE
+
+Clearly identify:
+
+SAFEST ROUTE
+FASTEST ROUTE
+BALANCED ROUTE
+
+Do not automatically force the tourist to select the safest route.
+
+The tourist should be able to choose any route.
+
+==================================================
+SAFETY SCORING ENGINE
+==================================================
+
+Implement the first deterministic safety scoring engine.
+
+Do NOT use an LLM for calculating the numerical safety score.
+
+Use a transparent weighted formula.
+
+Factors:
+
+Historical incident frequency: 25%
+Emergency service accessibility: 15%
+Weather condition: 15%
+Current incidents: 10%
+Time of day: 10%
+Crowd density: 5%
+Network availability: 5%
+Route isolation: 5%
+Road accessibility: 5%
+Nearby safety infrastructure: 5%
+
+Normalize the final score to 0–100.
+
+Risk levels must ALWAYS be:
+
+0–20 = SAFE
+21–40 = LOW
+41–60 = MODERATE
+61–80 = HIGH
+81–100 = CRITICAL
+
+Keep these thresholds centralized in the backend so they are not duplicated throughout the frontend.
+
+==================================================
+EXPLAINABLE SAFETY SCORE
+==================================================
+
+Every safety score must show the major factors contributing to it.
+
+Example:
+
+Safety Score
+67/100
+
+Risk Level
+HIGH
+
+Risk increasing factors:
+
+• Recent historical incidents
+• Poor weather
+• Limited emergency accessibility
+• Night travel
+
+Risk reducing factors:
+
+• Nearby police station
+• Main accessible road
+• Good network coverage
+
+Also show a simple factor breakdown.
+
+Example:
+
+Historical incidents     18/25
+Emergency access          9/15
+Weather                   6/15
+Current incidents         8/10
+Time of day               5/10
+etc.
+
+The user must be able to understand WHY a route received its score.
+
+==================================================
+BACKEND API
+==================================================
+
+Create proper FastAPI endpoints.
+
+At minimum:
+
+POST /api/trips/plan
+
+Request:
+start location
+destination
+
+Response:
+available simulated routes with their safety information.
+
+POST /api/trips/select
+
+Select one route for the tourist.
+
+POST /api/trips/start
+
+Start the selected trip.
+
+GET /api/trips/current
+
+Return the current tourist trip.
+
+GET /api/routes/{route_id}/safety
+
+Return detailed safety assessment for a route.
+
+Keep the scoring logic inside backend services.
+
+Do not calculate the official score only in React.
+
+==================================================
+DATABASE
+==================================================
+
+Use PostgreSQL for persistent data.
+
+Add only the tables required for this phase.
+
+Suggested entities:
+
+routes
+route_safety_factors
+trips
+
+Maintain relationships properly.
+
+Do not create unnecessary future tables.
+
+Seed the database with fictional demo data.
+
+==================================================
+ACTIVE TRIP RULE
+==================================================
+
+Follow this business rule:
+
+A tourist can have only ONE active trip.
+
+A trip has exactly ONE selected route.
+
+Prevent starting a second active trip.
+
+Return a clear user-friendly error if the tourist already has an active trip.
+
+==================================================
+MAP PLACEHOLDER
+==================================================
+
+Do not integrate an external map API yet.
+
+Instead create a professional simulated route visualization.
+
+It should visually represent:
+
+Start
+Destination
+Route A
+Route B
+Route C
+
+Clearly distinguish the selected route.
+
+Design it so that a real map can be integrated later without rebuilding the whole page.
+
+==================================================
+DESIGN
+==================================================
+
+Keep the existing PRAHAAR visual identity.
+
+The Tourist Dashboard should look like a real safety application, not a generic admin template.
+
+Prioritize:
+
+- Clear safety score
+- Risk level
+- Route comparison
+- Warning visibility
+- Easy trip planning
+- Responsive desktop/mobile layout
+
+==================================================
+TESTING
+==================================================
+
+Before finishing this phase:
+
+1. Login as tourist.
+2. Open Tourist Dashboard.
+3. Plan a trip.
+4. Verify multiple routes appear.
+5. Verify each route has a different safety score.
+6. Verify risk labels match the score thresholds.
+7. Verify factor explanations are displayed.
+8. Select a route.
+9. Start the trip.
+10. Verify active trip appears on dashboard.
+11. Attempt to start another trip and verify it is prevented.
+12. Verify backend API responses.
+13. Verify PostgreSQL persistence.
+14. Check browser console for errors.
+15. Fix all build/runtime errors.
+
+IMPORTANT:
+Do not start Phase 3 features yet.
+
+At the end, provide:
+- What was implemented
+- APIs created
+- Database changes
+- Test results
+- Any remaining issues

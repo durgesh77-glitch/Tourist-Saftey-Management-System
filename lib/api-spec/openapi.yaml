@@ -14,6 +14,10 @@ tags:
     description: Demo access operations
   - name: overview
     description: Foundation overview operations
+  - name: trips
+    description: Tourist trip planning operations
+  - name: routes
+    description: Route safety assessment operations
 paths:
   /healthz:
     get:
@@ -81,6 +85,145 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PlatformOverview"
+  /trips/plan:
+    post:
+      operationId: planTrip
+      tags: [trips]
+      summary: Plan a tourist trip
+      description: Creates a planning session and returns three simulated route assessments.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripPlanInput"
+      responses:
+        "200":
+          description: Simulated route options with safety assessments
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripPlanResponse"
+        "400":
+          description: Invalid trip details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /trips/select:
+    post:
+      operationId: selectTripRoute
+      tags: [trips]
+      summary: Select a route for a planned trip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripRouteSelectionInput"
+      responses:
+        "200":
+          description: Updated trip
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripResponse"
+        "400":
+          description: Invalid route selection
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Trip or route not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /trips/start:
+    post:
+      operationId: startTrip
+      tags: [trips]
+      summary: Start the selected tourist trip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripStartInput"
+      responses:
+        "200":
+          description: Active trip
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripResponse"
+        "400":
+          description: Trip cannot be started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: Tourist already has an active trip
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Trip not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /trips/current:
+    get:
+      operationId: getCurrentTrip
+      tags: [trips]
+      summary: Get the current tourist trip
+      parameters:
+        - name: touristUserId
+          in: query
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Current active or planned trip
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentTripResponse"
+        "400":
+          description: Invalid tourist user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /routes/{routeId}/safety:
+    get:
+      operationId: getRouteSafety
+      tags: [routes]
+      summary: Get a detailed route safety assessment
+      parameters:
+        - name: routeId
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Detailed route assessment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteSafetyAssessment"
+        "404":
+          description: Route not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -143,4 +286,184 @@ components:
         error:
           type: string
       required: [error]
+    RiskLevel:
+      type: string
+      enum: [SAFE, LOW, MODERATE, HIGH, CRITICAL]
+    FactorImpact:
+      type: string
+      enum: [increasing, reducing]
+    TripStatus:
+      type: string
+      enum: [PLANNING, SELECTED, ACTIVE]
+    RouteFactorBreakdown:
+      type: object
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        score:
+          type: number
+        maxScore:
+          type: number
+        weightPercent:
+          type: number
+        impact:
+          $ref: "#/components/schemas/FactorImpact"
+        explanation:
+          type: string
+      required: [key, label, score, maxScore, weightPercent, impact, explanation]
+    RouteSafetyAssessment:
+      type: object
+      properties:
+        id:
+          type: number
+        routeCode:
+          type: string
+        name:
+          type: string
+        distanceKm:
+          type: number
+        estimatedMinutes:
+          type: number
+        safetyScore:
+          type: number
+        riskLevel:
+          $ref: "#/components/schemas/RiskLevel"
+        routeTag:
+          type: string
+        emergencyServiceAccessibility:
+          type: string
+        historicalIncidentCount:
+          type: number
+        policeAvailability:
+          type: string
+        hospitalAvailability:
+          type: string
+        networkAvailability:
+          type: string
+        roadAccessibility:
+          type: string
+        riskIncreasingFactors:
+          type: array
+          items:
+            type: string
+        riskReducingFactors:
+          type: array
+          items:
+            type: string
+        factorBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/RouteFactorBreakdown"
+      required:
+        - id
+        - routeCode
+        - name
+        - distanceKm
+        - estimatedMinutes
+        - safetyScore
+        - riskLevel
+        - routeTag
+        - emergencyServiceAccessibility
+        - historicalIncidentCount
+        - policeAvailability
+        - hospitalAvailability
+        - networkAvailability
+        - roadAccessibility
+        - riskIncreasingFactors
+        - riskReducingFactors
+        - factorBreakdown
+    TripPlanInput:
+      type: object
+      properties:
+        touristUserId:
+          type: number
+        startLocation:
+          type: string
+          minLength: 1
+        destination:
+          type: string
+          minLength: 1
+      required: [touristUserId, startLocation, destination]
+    TripRouteSelectionInput:
+      type: object
+      properties:
+        touristUserId:
+          type: number
+        tripId:
+          type: number
+        routeId:
+          type: number
+      required: [touristUserId, tripId, routeId]
+    TripStartInput:
+      type: object
+      properties:
+        touristUserId:
+          type: number
+        tripId:
+          type: number
+      required: [touristUserId, tripId]
+    TripPlanResponse:
+      type: object
+      properties:
+        tripId:
+          type: number
+        touristUserId:
+          type: number
+        startLocation:
+          type: string
+        destination:
+          type: string
+        status:
+          $ref: "#/components/schemas/TripStatus"
+        routes:
+          type: array
+          items:
+            $ref: "#/components/schemas/RouteSafetyAssessment"
+      required: [tripId, touristUserId, startLocation, destination, status, routes]
+    TripResponse:
+      type: object
+      properties:
+        id:
+          type: number
+        touristUserId:
+          type: number
+        startLocation:
+          type: string
+        destination:
+          type: string
+        status:
+          $ref: "#/components/schemas/TripStatus"
+        selectedRouteId:
+          type: [number, "null"]
+        startedAt:
+          type: [string, "null"]
+        createdAt:
+          type: string
+      required: [id, touristUserId, startLocation, destination, status, selectedRouteId, startedAt, createdAt]
+    CurrentTripResponse:
+      type: object
+      properties:
+        hasTrip:
+          type: boolean
+        tripId:
+          type: [number, "null"]
+        touristUserId:
+          type: [number, "null"]
+        startLocation:
+          type: [string, "null"]
+        destination:
+          type: [string, "null"]
+        status:
+          oneOf:
+            - $ref: "#/components/schemas/TripStatus"
+            - type: "null"
+        selectedRouteId:
+          type: [number, "null"]
+        startedAt:
+          type: [string, "null"]
+        createdAt:
+          type: [string, "null"]
+      required: [hasTrip, tripId, touristUserId, startLocation, destination, status, selectedRouteId, startedAt, createdAt]
 

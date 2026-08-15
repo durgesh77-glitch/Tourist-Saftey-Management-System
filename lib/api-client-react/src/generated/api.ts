@@ -21,11 +21,19 @@ import type {
 
 import type {
   ApiError,
+  CurrentTripResponse,
   DemoLoginInput,
   DemoSession,
   DemoUser,
+  GetCurrentTripParams,
   HealthStatus,
-  PlatformOverview
+  PlatformOverview,
+  RouteSafetyAssessment,
+  TripPlanInput,
+  TripPlanResponse,
+  TripResponse,
+  TripRouteSelectionInput,
+  TripStartInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -349,6 +357,381 @@ export function useGetPlatformOverview<TData = Awaited<ReturnType<typeof getPlat
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetPlatformOverviewQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getPlanTripUrl = () => {
+
+
+
+
+  return `/api/trips/plan`
+}
+
+/**
+ * Creates a planning session and returns three simulated route assessments.
+ * @summary Plan a tourist trip
+ */
+export const planTrip = async (tripPlanInput: TripPlanInput, options?: Parameters<typeof customFetch>[1]): Promise<TripPlanResponse> => {
+
+  return customFetch<TripPlanResponse>(getPlanTripUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(tripPlanInput)
+  }
+);}
+
+
+
+
+
+export const getPlanTripMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof planTrip>>, TError,{data: BodyType<TripPlanInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof planTrip>>, TError,{data: BodyType<TripPlanInput>}, TContext> => {
+
+const mutationKey = ['planTrip'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof planTrip>>, {data: BodyType<TripPlanInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  planTrip(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PlanTripMutationResult = NonNullable<Awaited<ReturnType<typeof planTrip>>>
+    export type PlanTripMutationBody = BodyType<TripPlanInput>
+    export type PlanTripMutationError = ErrorType<ApiError>
+
+    /**
+ * @summary Plan a tourist trip
+ */
+export const usePlanTrip = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof planTrip>>, TError,{data: BodyType<TripPlanInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof planTrip>>,
+        TError,
+        {data: BodyType<TripPlanInput>},
+        TContext
+      > => {
+      return useMutation(getPlanTripMutationOptions(options));
+    }
+
+export const getSelectTripRouteUrl = () => {
+
+
+
+
+  return `/api/trips/select`
+}
+
+/**
+ * @summary Select a route for a planned trip
+ */
+export const selectTripRoute = async (tripRouteSelectionInput: TripRouteSelectionInput, options?: Parameters<typeof customFetch>[1]): Promise<TripResponse> => {
+
+  return customFetch<TripResponse>(getSelectTripRouteUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(tripRouteSelectionInput)
+  }
+);}
+
+
+
+
+
+export const getSelectTripRouteMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof selectTripRoute>>, TError,{data: BodyType<TripRouteSelectionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof selectTripRoute>>, TError,{data: BodyType<TripRouteSelectionInput>}, TContext> => {
+
+const mutationKey = ['selectTripRoute'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof selectTripRoute>>, {data: BodyType<TripRouteSelectionInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  selectTripRoute(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SelectTripRouteMutationResult = NonNullable<Awaited<ReturnType<typeof selectTripRoute>>>
+    export type SelectTripRouteMutationBody = BodyType<TripRouteSelectionInput>
+    export type SelectTripRouteMutationError = ErrorType<ApiError>
+
+    /**
+ * @summary Select a route for a planned trip
+ */
+export const useSelectTripRoute = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof selectTripRoute>>, TError,{data: BodyType<TripRouteSelectionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof selectTripRoute>>,
+        TError,
+        {data: BodyType<TripRouteSelectionInput>},
+        TContext
+      > => {
+      return useMutation(getSelectTripRouteMutationOptions(options));
+    }
+
+export const getStartTripUrl = () => {
+
+
+
+
+  return `/api/trips/start`
+}
+
+/**
+ * @summary Start the selected tourist trip
+ */
+export const startTrip = async (tripStartInput: TripStartInput, options?: Parameters<typeof customFetch>[1]): Promise<TripResponse> => {
+
+  return customFetch<TripResponse>(getStartTripUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(tripStartInput)
+  }
+);}
+
+
+
+
+
+export const getStartTripMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startTrip>>, TError,{data: BodyType<TripStartInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof startTrip>>, TError,{data: BodyType<TripStartInput>}, TContext> => {
+
+const mutationKey = ['startTrip'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof startTrip>>, {data: BodyType<TripStartInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  startTrip(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StartTripMutationResult = NonNullable<Awaited<ReturnType<typeof startTrip>>>
+    export type StartTripMutationBody = BodyType<TripStartInput>
+    export type StartTripMutationError = ErrorType<ApiError>
+
+    /**
+ * @summary Start the selected tourist trip
+ */
+export const useStartTrip = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startTrip>>, TError,{data: BodyType<TripStartInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof startTrip>>,
+        TError,
+        {data: BodyType<TripStartInput>},
+        TContext
+      > => {
+      return useMutation(getStartTripMutationOptions(options));
+    }
+
+export const getGetCurrentTripUrl = (params: GetCurrentTripParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/trips/current?${stringifiedParams}` : `/api/trips/current`
+}
+
+/**
+ * @summary Get the current tourist trip
+ */
+export const getCurrentTrip = async (params: GetCurrentTripParams, options?: Parameters<typeof customFetch>[1]): Promise<CurrentTripResponse> => {
+
+  return customFetch<CurrentTripResponse>(getGetCurrentTripUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCurrentTripQueryKey = (params?: GetCurrentTripParams,) => {
+    return [
+    `/api/trips/current`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetCurrentTripQueryOptions = <TData = Awaited<ReturnType<typeof getCurrentTrip>>, TError = ErrorType<ApiError>>(params: GetCurrentTripParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCurrentTrip>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCurrentTripQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCurrentTrip>>> = ({ signal }) => getCurrentTrip(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCurrentTrip>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetCurrentTripQueryResult = NonNullable<Awaited<ReturnType<typeof getCurrentTrip>>>
+export type GetCurrentTripQueryError = ErrorType<ApiError>
+
+
+/**
+ * @summary Get the current tourist trip
+ */
+
+export function useGetCurrentTrip<TData = Awaited<ReturnType<typeof getCurrentTrip>>, TError = ErrorType<ApiError>>(
+ params: GetCurrentTripParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCurrentTrip>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetCurrentTripQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetRouteSafetyUrl = (routeId: number,) => {
+
+
+
+
+  return `/api/routes/${routeId}/safety`
+}
+
+/**
+ * @summary Get a detailed route safety assessment
+ */
+export const getRouteSafety = async (routeId: number, options?: Parameters<typeof customFetch>[1]): Promise<RouteSafetyAssessment> => {
+
+  return customFetch<RouteSafetyAssessment>(getGetRouteSafetyUrl(routeId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetRouteSafetyQueryKey = (routeId: number,) => {
+    return [
+    `/api/routes/${routeId}/safety`
+    ] as const;
+    }
+
+
+export const getGetRouteSafetyQueryOptions = <TData = Awaited<ReturnType<typeof getRouteSafety>>, TError = ErrorType<ApiError>>(routeId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRouteSafety>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetRouteSafetyQueryKey(routeId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getRouteSafety>>> = ({ signal }) => getRouteSafety(routeId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: routeId !== null && routeId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRouteSafety>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetRouteSafetyQueryResult = NonNullable<Awaited<ReturnType<typeof getRouteSafety>>>
+export type GetRouteSafetyQueryError = ErrorType<ApiError>
+
+
+/**
+ * @summary Get a detailed route safety assessment
+ */
+
+export function useGetRouteSafety<TData = Awaited<ReturnType<typeof getRouteSafety>>, TError = ErrorType<ApiError>>(
+ routeId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRouteSafety>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetRouteSafetyQueryOptions(routeId,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

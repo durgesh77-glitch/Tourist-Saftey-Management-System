@@ -48,3 +48,125 @@ export interface ApiError {
   error: string;
 }
 
+export type RiskLevel = typeof RiskLevel[keyof typeof RiskLevel];
+
+
+export const RiskLevel = {
+  SAFE: 'SAFE',
+  LOW: 'LOW',
+  MODERATE: 'MODERATE',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL',
+} as const;
+
+export type FactorImpact = typeof FactorImpact[keyof typeof FactorImpact];
+
+
+export const FactorImpact = {
+  increasing: 'increasing',
+  reducing: 'reducing',
+} as const;
+
+export type TripStatus = typeof TripStatus[keyof typeof TripStatus];
+
+
+export const TripStatus = {
+  PLANNING: 'PLANNING',
+  SELECTED: 'SELECTED',
+  ACTIVE: 'ACTIVE',
+} as const;
+
+export interface RouteFactorBreakdown {
+  key: string;
+  label: string;
+  score: number;
+  maxScore: number;
+  weightPercent: number;
+  impact: FactorImpact;
+  explanation: string;
+}
+
+export interface RouteSafetyAssessment {
+  id: number;
+  routeCode: string;
+  name: string;
+  distanceKm: number;
+  estimatedMinutes: number;
+  safetyScore: number;
+  riskLevel: RiskLevel;
+  routeTag: string;
+  emergencyServiceAccessibility: string;
+  historicalIncidentCount: number;
+  policeAvailability: string;
+  hospitalAvailability: string;
+  networkAvailability: string;
+  roadAccessibility: string;
+  riskIncreasingFactors: string[];
+  riskReducingFactors: string[];
+  factorBreakdown: RouteFactorBreakdown[];
+}
+
+export interface TripPlanInput {
+  touristUserId: number;
+  /** @minLength 1 */
+  startLocation: string;
+  /** @minLength 1 */
+  destination: string;
+}
+
+export interface TripRouteSelectionInput {
+  touristUserId: number;
+  tripId: number;
+  routeId: number;
+}
+
+export interface TripStartInput {
+  touristUserId: number;
+  tripId: number;
+}
+
+export interface TripPlanResponse {
+  tripId: number;
+  touristUserId: number;
+  startLocation: string;
+  destination: string;
+  status: TripStatus;
+  routes: RouteSafetyAssessment[];
+}
+
+export interface TripResponse {
+  id: number;
+  touristUserId: number;
+  startLocation: string;
+  destination: string;
+  status: TripStatus;
+  /** @nullable */
+  selectedRouteId: number | null;
+  /** @nullable */
+  startedAt: string | null;
+  createdAt: string;
+}
+
+export interface CurrentTripResponse {
+  hasTrip: boolean;
+  /** @nullable */
+  tripId: number | null;
+  /** @nullable */
+  touristUserId: number | null;
+  /** @nullable */
+  startLocation: string | null;
+  /** @nullable */
+  destination: string | null;
+  status: TripStatus | null;
+  /** @nullable */
+  selectedRouteId: number | null;
+  /** @nullable */
+  startedAt: string | null;
+  /** @nullable */
+  createdAt: string | null;
+}
+
+export type GetCurrentTripParams = {
+touristUserId: number;
+};
+
